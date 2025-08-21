@@ -1,0 +1,20 @@
+server:
+  port:
+    8083
+
+spring:
+  application:
+    name: notifications-service
+
+eureka:
+  client:
+    service-url:
+      default-url: http://localhost:8761/eureka/
+    instance:
+      prefer-id-address: true
+      instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+
+rabbitmq:
+  queues:
+    notification-name: queueNotifications
